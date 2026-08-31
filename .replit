@@ -27,3 +27,4 @@ packages = ["chromium", "ffmpeg"]
 
 [userenv.production]
 CORS_ORIGINS = "https://quran-reel-studio.vercel.app,https://quran-reel-studio-seifooo.vercel.app,https://quran-reel-studio-fajoj42055.netlify.app"
+QURAN_RENDER_URL = "https://quran-reel-studio.vercel.app"
