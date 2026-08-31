@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Quran Reel Studio"
+description = "استوديو عربي لإنشاء مقاطع قرآنية مع معاينة مباشرة وتصدير فيديو MP4 على الخادم."
+version = "1.0.0"
+id = "artifacts/quran-reel-studio"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19108
+
+[services.development]
+run = "pnpm --filter @workspace/quran-reel-studio run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/quran-reel-studio", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/quran-reel-studio/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19108"
+BASE_PATH = "/"

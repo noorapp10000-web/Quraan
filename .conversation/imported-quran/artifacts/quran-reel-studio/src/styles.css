@@ -1,0 +1,321 @@
+@import url("https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap");
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@font-face {
+  font-family: "KFGQPC Uthmanic Script HAFS";
+  src: url("./assets/kfgqpc-uthmanic-hafs.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 1rem;
+  /* A warm paper / ink / saffron palette: editorial, quiet, and distinctly not beige-on-white. */
+  --background: oklch(0.94 0.025 88);
+  --foreground: oklch(0.25 0.035 171);
+  --card: oklch(0.985 0.012 88);
+  --card-foreground: oklch(0.25 0.035 171);
+  --popover: oklch(0.985 0.012 88);
+  --popover-foreground: oklch(0.25 0.035 171);
+  --primary: oklch(0.31 0.075 171);
+  --primary-foreground: oklch(0.975 0.018 88);
+  --secondary: oklch(0.9 0.042 83);
+  --secondary-foreground: oklch(0.32 0.06 171);
+  --muted: oklch(0.91 0.03 88);
+  --muted-foreground: oklch(0.49 0.04 171);
+  --accent: oklch(0.72 0.13 78);
+  --accent-foreground: oklch(0.25 0.06 72);
+  --destructive: oklch(0.58 0.16 31);
+  --destructive-foreground: oklch(0.98 0.01 88);
+  --border: oklch(0.84 0.045 82);
+  --input: oklch(0.8 0.045 82);
+  --ring: oklch(0.62 0.11 78);
+  --chart-1: oklch(0.31 0.075 171);
+  --chart-2: oklch(0.72 0.13 78);
+  --chart-3: oklch(0.48 0.09 204);
+  --chart-4: oklch(0.58 0.16 31);
+  --chart-5: oklch(0.52 0.11 130);
+  --sidebar: oklch(0.285 0.065 171);
+  --sidebar-foreground: oklch(0.96 0.02 88);
+  --sidebar-primary: oklch(0.76 0.14 78);
+  --sidebar-primary-foreground: oklch(0.25 0.06 72);
+  --sidebar-accent: oklch(0.36 0.07 171);
+  --sidebar-accent-foreground: oklch(0.96 0.02 88);
+  --sidebar-border: oklch(0.42 0.065 171);
+  --sidebar-ring: oklch(0.76 0.14 78);
+ }
+
+@theme inline {
+}
+
+@utility font-quran-ui {
+  font-family: "Noto Sans Arabic", "Noto Naskh Arabic", system-ui, sans-serif;
+  font-stretch: normal;
+  font-synthesis: none;
+  letter-spacing: 0;
+  line-height: 1.9;
+}
+
+@utility reel-gradient {
+  background:
+    radial-gradient(120% 90% at 20% 10%, oklch(0.34 0.07 168) 0%, transparent 60%),
+    radial-gradient(120% 90% at 85% 85%, oklch(0.32 0.08 90) 0%, transparent 55%),
+    linear-gradient(160deg, oklch(0.14 0.02 175), oklch(0.1 0.015 260));
+  background-size: 200% 200%;
+  animation: reel-pan 18s ease-in-out infinite alternate;
+}
+
+@keyframes reel-pan {
+  from {
+    background-position:
+      0% 0%,
+      100% 100%,
+      0% 0%;
+  }
+  to {
+    background-position:
+      100% 60%,
+      0% 20%,
+      100% 100%;
+  }
+}
+
+.ayah-marker {
+  display: inline-block;
+  white-space: nowrap;
+  margin-inline: 0.18em;
+  line-height: 1;
+  vertical-align: 0.04em;
+  text-shadow: 0 2px 4px rgb(0 0 0 / 0.28);
+}
+
+
+.dark {
+  --background: oklch(0.18 0.035 171);
+  --foreground: oklch(0.96 0.02 88);
+  --card: oklch(0.235 0.04 171);
+  --card-foreground: oklch(0.96 0.02 88);
+  --popover: oklch(0.22 0.04 171);
+  --popover-foreground: oklch(0.96 0.02 88);
+  --primary: oklch(0.76 0.14 78);
+  --primary-foreground: oklch(0.22 0.045 171);
+  --secondary: oklch(0.3 0.05 171);
+  --secondary-foreground: oklch(0.96 0.02 88);
+  --muted: oklch(0.27 0.04 171);
+  --muted-foreground: oklch(0.76 0.035 88);
+  --accent: oklch(0.52 0.105 171);
+  --accent-foreground: oklch(0.96 0.02 88);
+  --destructive: oklch(0.66 0.14 31);
+  --destructive-foreground: oklch(0.98 0.01 88);
+  --border: oklch(0.4 0.05 171);
+  --input: oklch(0.4 0.05 171);
+  --ring: oklch(0.76 0.14 78);
+  --chart-1: oklch(0.76 0.14 78);
+  --chart-2: oklch(0.52 0.105 171);
+  --chart-3: oklch(0.63 0.09 204);
+  --chart-4: oklch(0.66 0.14 31);
+  --chart-5: oklch(0.63 0.11 130);
+  --sidebar: oklch(0.14 0.03 171);
+  --sidebar-foreground: oklch(0.96 0.02 88);
+  --sidebar-primary: oklch(0.76 0.14 78);
+  --sidebar-primary-foreground: oklch(0.22 0.045 171);
+  --sidebar-accent: oklch(0.25 0.05 171);
+  --sidebar-accent-foreground: oklch(0.96 0.02 88);
+  --sidebar-border: oklch(0.33 0.05 171);
+  --sidebar-ring: oklch(0.76 0.14 78);
+ }
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: "Manrope", "Noto Sans Arabic", system-ui, sans-serif;
+    background-image:
+      radial-gradient(circle at 8% 12%, oklch(0.84 0.08 78 / 0.16), transparent 24rem),
+      radial-gradient(circle at 92% 78%, oklch(0.55 0.12 171 / 0.08), transparent 28rem);
+    background-attachment: fixed;
+  }
+
+  body[data-quran-export="true"] {
+    min-width: 0;
+    overflow: hidden;
+    background-color: transparent;
+  }
+
+  html[data-quran-export="true"] {
+    background: transparent;
+  }
+}
+
+@layer components {
+  .studio-grid {
+    position: relative;
+    isolation: isolate;
+    background-image:
+      linear-gradient(oklch(0.37 0.06 171 / 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(0.37 0.06 171 / 0.045) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+
+  @media (max-width: 639px) {
+    .studio-grid {
+      overflow-x: hidden;
+    }
+  }
+
+  .studio-grid::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.22;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+  }
+
+  .section-card {
+    border-color: oklch(0.8 0.05 82 / 0.8);
+    background: oklch(0.985 0.012 88 / 0.86);
+    box-shadow: 0 16px 38px -30px oklch(0.25 0.08 171 / 0.5);
+    backdrop-filter: blur(16px);
+  }
+
+  .section-card:hover {
+    border-color: oklch(0.72 0.08 78 / 0.66);
+  }
+
+  .choice-button {
+    min-height: 2.65rem;
+    border-radius: 0.8rem;
+    border: 1px solid oklch(0.82 0.045 82);
+    background: oklch(0.93 0.03 88 / 0.74);
+    color: oklch(0.39 0.055 171);
+    font-weight: 700;
+    transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .choice-button:hover {
+    border-color: oklch(0.65 0.11 78);
+    background: oklch(0.965 0.04 88);
+    color: oklch(0.27 0.07 171);
+    transform: translateY(-1px);
+  }
+
+  .choice-button[data-active="true"],
+  .choice-button[aria-pressed="true"] {
+    border-color: oklch(0.32 0.075 171);
+    background: oklch(0.32 0.075 171);
+    color: oklch(0.97 0.025 88);
+    box-shadow: 0 8px 16px -10px oklch(0.22 0.08 171 / 0.8), inset 0 1px oklch(1 0 0 / 0.12);
+  }
+
+  .choice-button:focus-visible {
+    outline: 3px solid oklch(0.72 0.13 78 / 0.35);
+    outline-offset: 2px;
+  }
+
+  .position-control {
+    min-height: 2.9rem;
+    border: 1px solid oklch(0.52 0.055 171 / 0.28);
+    border-radius: 0.9rem;
+    background: oklch(0.3 0.05 171 / 0.78);
+    color: oklch(0.93 0.04 88);
+    box-shadow: inset 0 1px oklch(1 0 0 / 0.1), 0 8px 14px -12px oklch(0.13 0.04 171);
+    transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+  }
+
+  .position-control:hover {
+    border-color: oklch(0.76 0.14 78 / 0.8);
+    background: oklch(0.4 0.07 171);
+    color: oklch(0.84 0.15 78);
+    transform: translateY(-2px);
+  }
+
+  .position-control:active {
+    transform: translateY(1px) scale(0.97);
+    background: oklch(0.24 0.045 171);
+  }
+
+  .position-control:focus-visible {
+    outline: 3px solid oklch(0.76 0.14 78 / 0.38);
+    outline-offset: 3px;
+  }
+
+  .position-control svg {
+    stroke-width: 2.4;
+  }
+
+  .control-label {
+    color: oklch(0.38 0.05 171);
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+  }
+}
