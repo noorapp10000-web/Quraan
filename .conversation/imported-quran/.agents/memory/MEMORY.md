@@ -1,4 +1,0 @@
-- [QUL export audio](qul-export-audio.md) — QUL supplies one continuous surah track; export it as one clipped audio source, never once per ayah.
-- [Replit media runtime](replit-media-runtime.md) — production export needs declared FFmpeg and validated Chromium fallback paths; stale browser env paths can break launches.
-- [Frontend/API hosting split](frontend-api-hosting-split.md) — when the frontend host changes, update API CORS in production and republish the API before browser calls can work.
-- [Production build hygiene](production-build-hygiene.md) — gate Replit development plugins on Vite's serve command so hosted builds never include development overlays.
