@@ -16,13 +16,15 @@ type CloudinaryUploadResponse = {
 };
 
 const CHUNK_SIZE = 20 * 1024 * 1024;
+// Cloudinary caps a single upload request at 100 MiB. Keep the direct-upload
+// threshold below that value so multipart overhead can never cross the limit.
 const SINGLE_UPLOAD_LIMIT = 90 * 1024 * 1024;
 
 export async function uploadBackgroundToCloudinary(
   file: File,
   onProgress?: (ratio: number) => void,
 ) {
-  const resourceType = file.type.startsWith("video/") ? "video" : "image";
+  const resourceType = isVideoFile(file) ? "video" : "image";
   const signatureResponse = await fetch(apiUrl("/api/cloudinary/signature"), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -38,7 +40,9 @@ export async function uploadBackgroundToCloudinary(
   }
 
   const signature = signaturePayload as CloudinarySignature;
-  if (file.size <= SINGLE_UPLOAD_LIMIT || resourceType !== "video") {
+  // Large images need chunked upload too. Restricting chunking to videos lets
+  // a 100+ MiB file fall through to Cloudinary's single-request limit.
+  if (file.size <= SINGLE_UPLOAD_LIMIT) {
     return uploadChunk(
       signature.uploadUrl,
       file,
@@ -101,7 +105,15 @@ function uploadChunk(
     request.onerror = () => reject(new Error("تعذّر الاتصال بخدمة رفع الخلفيات."));
     request.onload = () => {
       const payload = parseJson<CloudinaryUploadResponse>(request.responseText);
-      const isPartial = request.status === 202;
+      const isFinalChunk = end >= total - 1;
+      // Cloudinary may answer an intermediate chunk with either 200 or 202
+      // and without secure_url. Only the final chunk must contain the asset.
+      const isPartial =
+        request.status === 202 ||
+        (!isFinalChunk &&
+          request.status >= 200 &&
+          request.status < 300 &&
+          !payload?.secure_url);
       if (isPartial) {
         resolve({ secureUrl: "" });
         return;
@@ -122,4 +134,11 @@ function parseJson<T>(value: string): T | null {
   } catch {
     return null;
   }
+}
+
+function isVideoFile(file: File) {
+  return (
+    file.type.toLowerCase().startsWith("video/") ||
+    /\.(mp4|mov|webm|m4v)$/i.test(file.name)
+  );
 }

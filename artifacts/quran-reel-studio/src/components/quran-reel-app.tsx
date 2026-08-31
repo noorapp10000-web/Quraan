@@ -194,8 +194,12 @@ function Home() {
       toast.info("انتظر حتى يكتمل رفع الخلفية الحالية.");
       return;
     }
-    const isVideo = file.type.startsWith("video/");
-    const isImage = file.type.startsWith("image/");
+    const isVideo =
+      file.type.toLowerCase().startsWith("video/") ||
+      /\.(mp4|mov|webm|m4v)$/i.test(file.name);
+    const isImage =
+      file.type.toLowerCase().startsWith("image/") ||
+      /\.(jpg|jpeg|png|webp)$/i.test(file.name);
     if (!isVideo && !isImage) {
       toast.error("اختر صورة JPG أو PNG أو WebP، أو فيديو MP4.");
       return;
