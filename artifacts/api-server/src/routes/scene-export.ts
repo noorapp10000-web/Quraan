@@ -99,8 +99,8 @@ function validateBackgroundUrl(value: string) {
   } catch {
     throw new Error("رابط الخلفية غير صالح.");
   }
-  if (parsed.protocol !== "https:" || !parsed.hostname.endsWith(".cloudinary.com")) {
-    throw new Error("يجب رفع الخلفية من خلال Cloudinary.");
+  if (parsed.protocol !== "https:") {
+    throw new Error("رابط الخلفية غير صالح.");
   }
   return parsed.toString();
 }
