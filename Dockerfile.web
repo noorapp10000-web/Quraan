@@ -9,5 +9,5 @@ RUN pnpm install --frozen-lockfile
 RUN pnpm --filter @workspace/quran-reel-studio run build
 FROM nginx:alpine
 COPY --from=build /app/artifacts/quran-reel-studio/dist/public /usr/share/nginx/html
-RUN rm -f /etc/nginx/conf.d/default.conf && printf 'server {\n  listen ${PORT};\n  root /usr/share/nginx/html;\n  index index.html;\n  location / { try_files $uri $uri/ /index.html; }\n}\n' > /etc/nginx/templates/default.conf.template
+RUN mkdir -p /etc/nginx/templates && rm -f /etc/nginx/conf.d/default.conf && printf 'server {\n  listen ${PORT};\n  root /usr/share/nginx/html;\n  index index.html;\n  location / { try_files $uri $uri/ /index.html; }\n}\n' > /etc/nginx/templates/default.conf.template
 EXPOSE 80
