@@ -4,6 +4,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg ca-certi
 RUN corepack enable
 WORKDIR /app
 COPY . .
+RUN node -e "const fs=require('fs');const p=JSON.parse(fs.readFileSync('package.json'));p.pnpm={...(p.pnpm||{}),onlyBuiltDependencies:['esbuild','playwright','playwright-core']};fs.writeFileSync('package.json',JSON.stringify(p,null,2))"
 RUN pnpm install --frozen-lockfile
 RUN pnpm --filter @workspace/api-server exec playwright install --with-deps chromium
 RUN pnpm --filter @workspace/api-server run build
