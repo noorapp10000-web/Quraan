@@ -1,11 +1,10 @@
 FROM node:24-bookworm AS build
-RUN corepack enable
+RUN npm i -g pnpm@10.18.3
 WORKDIR /app
 COPY . .
 ARG VITE_API_BASE_URL=""
 ENV VITE_API_BASE_URL=$VITE_API_BASE_URL
 ENV PORT=5173 BASE_PATH=/
-RUN node -e "const fs=require('fs');const p=JSON.parse(fs.readFileSync('package.json'));p.pnpm={...(p.pnpm||{}),onlyBuiltDependencies:['esbuild']};fs.writeFileSync('package.json',JSON.stringify(p,null,2))"
 RUN pnpm install --frozen-lockfile
 RUN pnpm --filter @workspace/quran-reel-studio run build
 FROM nginx:alpine
