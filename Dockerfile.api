@@ -6,6 +6,7 @@ WORKDIR /app
 COPY . .
 RUN pnpm install --frozen-lockfile
 RUN pnpm --filter @workspace/api-server exec playwright install --with-deps chromium
+RUN ln -sf "$(ls -d /ms-playwright/chromium-*/chrome-linux/chrome | head -1)" /usr/local/bin/chromium
 RUN pnpm --filter @workspace/api-server run build
 ENV PORT=8080
 EXPOSE 8080
