@@ -30,6 +30,8 @@ export type Word = {
   position: number;
   text_uthmani: string;
   char_type_name: string;
+  /** Per-word English translation (from quran.com), when available. */
+  translation?: string;
 };
 
 export type Verse = {
@@ -333,15 +335,29 @@ export function cleanTranslation(raw: string): string {
 const absoluteAudio = (url: string) =>
   url.startsWith("http") ? url : url.startsWith("//") ? `https:${url}` : `https://verses.quran.com/${url}`;
 
+type RawWord = {
+  position: number;
+  text_uthmani: string;
+  char_type_name: string;
+  translation?: { text?: string } | string;
+};
+
 type RawVerse = {
   id: number;
   verse_key: string;
   verse_number: number;
   text_uthmani: string;
-  words?: Word[];
+  words?: RawWord[];
   translations?: { text: string }[];
   audio?: { url?: string; segments?: number[][]; duration?: number } | null;
 };
+
+function wordTranslationText(value: RawWord["translation"]): string | undefined {
+  if (!value) return undefined;
+  const text = typeof value === "string" ? value : value.text ?? "";
+  const cleaned = text.trim();
+  return cleaned || undefined;
+}
 
 const ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
 
@@ -398,7 +414,14 @@ export async function fetchChapterData(
       verse_key: v.verse_key,
       verse_number: v.verse_number,
       text_uthmani: v.text_uthmani,
-      words: (v.words ?? []).filter((w) => w.char_type_name === "word"),
+      words: (v.words ?? [])
+        .filter((w) => w.char_type_name === "word")
+        .map((w) => ({
+          position: w.position,
+          text_uthmani: w.text_uthmani,
+          char_type_name: w.char_type_name,
+          translation: wordTranslationText(w.translation),
+        })),
       translation: cleanTranslation(v.translations?.[0]?.text ?? ""),
       audioUrl: audio?.url ? absoluteAudio(audio.url) : null,
       segments: normaliseSegments(audio?.segments),
@@ -412,7 +435,7 @@ type QulVerse = {
   verse_key: string;
   verse_number?: number;
   text_uthmani?: string | null;
-  words?: { position: number; text?: string; text_uthmani?: string; char_type_name?: string }[];
+  words?: { position: number; text?: string; text_uthmani?: string; char_type_name?: string; translation?: { text?: string } | string }[];
   translations?: { text: string }[];
 };
 
@@ -432,6 +455,7 @@ function normaliseQulWords(rawWords: QulVerse["words"]): Word[] {
       position: Number(word.position),
       text_uthmani: word.text_uthmani ?? word.text ?? "",
       char_type_name: word.char_type_name ?? "word",
+      translation: wordTranslationText(word.translation),
     }))
     .filter(
       (word) =>

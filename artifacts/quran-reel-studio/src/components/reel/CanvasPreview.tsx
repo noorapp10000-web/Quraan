@@ -78,12 +78,16 @@ export const CanvasPreview = memo(function CanvasPreview({
         ? verse.words?.length
           ? [...verse.words]
               .sort((a, b) => a.position - b.position)
-              .map((wd) => ({ text: stripAyahMarkers(wd.text_uthmani), position: wd.position }))
+              .map((wd) => ({
+                text: stripAyahMarkers(wd.text_uthmani),
+                position: wd.position,
+                translation: wd.translation,
+              }))
               .filter((word) => word.text)
           : stripAyahMarkers(verse.text_uthmani)
               .split(/\s+/)
               .filter(Boolean)
-              .map((t, i) => ({ text: t, position: i + 1 }))
+              .map((t, i) => ({ text: t, position: i + 1, translation: undefined as string | undefined }))
         : [],
     [verse],
   );
@@ -101,6 +105,24 @@ export const CanvasPreview = memo(function CanvasPreview({
       ? new Set(wordPositionsForTime(verse, playbackTime))
       : null;
   const visibleWord = words.find((word) => word.position === displayWordPosition) ?? words[0];
+  // Translation follows the display mode: full-ayah text in "full" mode, the
+  // visible word's translation in "word" mode, and the joined translations of
+  // the visible group in "group" mode. Falls back to the full-ayah
+  // translation when per-word translations are unavailable.
+  const displayTranslation = useMemo(() => {
+    if (!verse || !settings.showTranslation) return "";
+    if (settings.displayMode === "word") {
+      return visibleWord?.translation?.trim() || verse.translation || "";
+    }
+    if (settings.displayMode === "group" && visibleGroupPositions) {
+      const parts = words
+        .filter((word) => visibleGroupPositions.has(word.position))
+        .map((word) => word.translation?.trim())
+        .filter((part): part is string => Boolean(part));
+      if (parts.length) return parts.join(" ");
+    }
+    return verse.translation || "";
+  }, [verse, settings.showTranslation, settings.displayMode, visibleWord, visibleGroupPositions, words]);
   const wordIsHighlighted = settings.highlightWords && visibleWord?.position === activeWord;
 
   useEffect(() => {
@@ -210,7 +232,7 @@ export const CanvasPreview = memo(function CanvasPreview({
               </span>
             )}
           </p>
-          {settings.showTranslation && verse?.translation && (
+          {settings.showTranslation && displayTranslation && (
             <p
               dir="ltr"
               className="mt-2 leading-snug"
@@ -224,7 +246,7 @@ export const CanvasPreview = memo(function CanvasPreview({
                 textShadow: settings.glow ? "0 4px 6px rgba(0,0,0,0.9)" : "none",
               }}
             >
-              {verse.translation}
+              {displayTranslation}
             </p>
           )}
         </div>
@@ -304,7 +326,7 @@ export const CanvasPreview = memo(function CanvasPreview({
                 </span>
               )}
             </p>
-            {settings.showTranslation && verse?.translation && (
+            {settings.showTranslation && displayTranslation && (
               <p
                 dir="ltr"
                 className="mt-2 leading-snug"
@@ -318,7 +340,7 @@ export const CanvasPreview = memo(function CanvasPreview({
                   textShadow: settings.glow ? "0 4px 6px rgba(0,0,0,0.9)" : "none",
                 }}
               >
-                {verse.translation}
+                {displayTranslation}
               </p>
             )}
           </motion.div>
